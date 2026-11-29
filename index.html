@@ -707,6 +707,181 @@
                 document.getElementById('hero-img-display').src = savedCover;
             }
         };
-    </script>
+    <script>
+    // 1. حساب تاريخ التعارف (21 أغسطس 2024)
+    const startDate = new Date("2024-08-21T00:00:00");
+
+    function updateTimer() {
+        const now = new Date();
+        const diff = now - startDate;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / 1000 / 60) % 60);
+
+        const timerEl = document.getElementById("timer-display");
+        if (timerEl) {
+            timerEl.innerText = `${days} Days, ${hours} Hours, ${minutes} Mins`;
+        }
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // 2. إدارة وتخزين الصور (Memories) دائمًا في localStorage
+    let defaultPhotos = [
+        { id: 1, src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80", caption: "Unforgettable Days ✨" },
+        { id: 2, src: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80", caption: "Best Friends Forever 🎀" }
+    ];
+
+    function getSavedPhotos() {
+        const saved = localStorage.getItem('sondos_memories');
+        return saved ? JSON.parse(saved) : defaultPhotos;
+    }
+
+    function renderPhotos() {
+        const gallery = document.getElementById('photo-gallery');
+        if (!gallery) return;
+        gallery.innerHTML = '';
+        const photos = getSavedPhotos();
+
+        photos.forEach(photo => {
+            const card = document.createElement('div');
+            card.className = 'polaroid-card';
+            card.innerHTML = `
+                <button class="delete-photo-btn" onclick="deletePhoto('${photo.id}')">✕</button>
+                <img class="polaroid-img" src="${photo.src}" alt="Memory">
+                <div class="polaroid-caption">${photo.caption}</div>
+            `;
+            gallery.appendChild(card);
+        });
+    }
+
+    function triggerPhotoUpload() {
+        document.getElementById('hidden-file-input').click();
+    }
+
+    function handlePhotoUpload(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const caption = prompt("اكتبي تعليقاً للصورة:", "ذكرى جميلة ✨") || "Sweet Memory";
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const photos = getSavedPhotos();
+                const newPhoto = {
+                    id: Date.now().toString(),
+                    src: event.target.result,
+                    caption: caption
+                };
+                photos.unshift(newPhoto);
+                localStorage.setItem('sondos_memories', JSON.stringify(photos));
+                renderPhotos();
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function deletePhoto(id) {
+        let photos = getSavedPhotos();
+        photos = photos.filter(p => p.id.toString() !== id.toString());
+        localStorage.setItem('sondos_memories', JSON.stringify(photos));
+        renderPhotos();
+    }
+
+    // 3. إدارة الرسائل وتكبير الرسائل الطويلة
+    function addMessage() {
+        const tag = document.getElementById('msg-title-input').value.trim() || 'Note';
+        const text = document.getElementById('msg-body-input').value.trim();
+
+        if (!text) return alert("يرجى كتابة رسالة.");
+
+        const msgBox = document.getElementById('messages-box');
+        const card = document.createElement('div');
+        card.className = 'envelope-card';
+        
+        // اقتطاع النص إذا كان طويلاً جداً مع زر تكبير
+        const isLong = text.length > 120;
+        const shortText = isLong ? text.substring(0, 120) + "..." : text;
+
+        card.innerHTML = `
+            <div class="envelope-tag">${tag}</div>
+            <div class="envelope-text">"${shortText}"</div>
+            ${isLong ? `<button class="btn-custom" style="margin-top:10px; font-size:0.75rem; padding:4px 10px;" onclick="openFullMsg('${encodeURIComponent(text)}')">قراءة الرسالة كاملة 💌</button>` : ''}
+        `;
+        msgBox.prepend(card);
+
+        document.getElementById('msg-title-input').value = '';
+        document.getElementById('msg-body-input').value = '';
+        closeModal('msg-modal');
+    }
+
+    function openFullMsg(encodedText) {
+        const text = decodeURIComponent(encodedText);
+        alert(text);
+    }
+
+    // 4. تشغيل الأغاني داخل الموقع (Embed Player)
+    function playSong(url) {
+        if (!url || url === '#') {
+            alert("يرجى إدخال رابط أغنية صحيح.");
+            return;
+        }
+
+        // تحويل رابط يوتيوب عادي لرابط إدراج (Embed)
+        let embedUrl = url;
+        if (url.includes("watch?v=")) {
+            embedUrl = url.replace("watch?v=", "embed/");
+        } else if (url.includes("youtu.be/")) {
+            embedUrl = url.replace("youtu.be/", "youtube.com/embed/");
+        }
+
+        let playerWindow = window.open("", "_blank", "width=560,height=315");
+        if (playerWindow) {
+            playerWindow.document.write(`
+                <html>
+                <head><title>Music Player 🎵</title></head>
+                <body style="margin:0; background:#000; display:flex; justify-content:center; align-items:center; height:100vh;">
+                    <iframe width="100%" height="100%" src="${embedUrl}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                </body>
+                </html>
+            `);
+        } else {
+            window.open(url, '_blank');
+        }
+    }
+
+    // 5. دوال الواجهة والـ Modals
+    function triggerCoverUpload() {
+        document.getElementById('hidden-cover-input').click();
+    }
+
+    function handleCoverUpload(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                document.getElementById('hero-img-display').src = event.target.result;
+                localStorage.setItem('sondos_cover_img', event.target.result);
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function openModal(id) {
+        document.getElementById(id).style.display = 'flex';
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).style.display = 'none';
+    }
+
+    // تحميل البيانات المحفوظة عند فتح الصفحة
+    window.onload = function() {
+        renderPhotos();
+        const savedCover = localStorage.getItem('sondos_cover_img');
+        if (savedCover && document.getElementById('hero-img-display')) {
+            document.getElementById('hero-img-display').src = savedCover;
+        }
+    };
+</script>
+
 </body>
 </html>
