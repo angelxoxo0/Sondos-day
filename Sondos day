@@ -1,0 +1,745 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sondos 🎀✨ | For My Favorite Person</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Cormorant Garamond, Great Vibes, Playfair Display & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        creamBg: '#FFFBF7',
+                        creamCard: '#FAF3EC',
+                        softPink: '#F7E7E9',
+                        dustyRose: '#E8C5CE',
+                        roseAccent: '#D8A7B1',
+                        burgundy: '#5C2434',
+                        deepRose: '#7A3B4D',
+                        softMuted: '#9E7A85',
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        display: ['Playfair Display', 'serif'],
+                        script: ['Great Vibes', 'cursive'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Coquette Aesthetic Styling */
+        body {
+            background-color: #FFFBF7;
+            color: #5C2434;
+            background-image: radial-gradient(#E8C5CE 0.75px, transparent 0.75px), radial-gradient(#E8C5CE 0.75px, #FFFBF7 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+
+        /* Lace Edge Pattern Styling */
+        .lace-border-top {
+            background-image: radial-gradient(circle at 10px 0, transparent 8px, #FAF3EC 9px);
+            background-size: 20px 20px;
+            background-repeat: repeat-x;
+        }
+
+        .coquette-card {
+            background: rgba(250, 243, 236, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(216, 167, 177, 0.4);
+            box-shadow: 0 10px 25px -5px rgba(92, 36, 52, 0.05), 0 8px 10px -6px rgba(92, 36, 52, 0.03);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .coquette-card:hover {
+            transform: translateY(-4px) rotate(-0.5deg);
+            border-color: #D8A7B1;
+            box-shadow: 0 15px 30px -5px rgba(122, 59, 77, 0.12);
+        }
+
+        /* Vintage Oval Picture Frame */
+        .vintage-oval-frame {
+            border-radius: 50% / 40%;
+            border: 8px solid #FAF3EC;
+            outline: 1px solid #D8A7B1;
+            box-shadow: inset 0 0 15px rgba(92, 36, 52, 0.15), 0 8px 20px rgba(92, 36, 52, 0.08);
+        }
+
+        /* Custom Soft Buttons */
+        .coquette-btn {
+            background: linear-gradient(135deg, #F7E7E9 0%, #E8C5CE 100%);
+            border: 1px solid #D8A7B1;
+            color: #5C2434;
+            box-shadow: 0 4px 12px rgba(216, 167, 177, 0.3);
+            transition: all 0.3s ease;
+        }
+        .coquette-btn:hover {
+            background: linear-gradient(135deg, #E8C5CE 0%, #D8A7B1 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(216, 167, 177, 0.5);
+        }
+
+        /* Floating Sticker Animation */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+        }
+        .float-sticker {
+            animation: gentleFloat 4s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E8C5CE;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D8A7B1;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen relative overflow-x-hidden">
+
+    <!-- Interactive Floating Stickers Layer -->
+    <div id="stickersContainer" class="fixed inset-0 pointer-events-none z-30">
+        <!-- Default Decorative Stickers -->
+        <div class="pointer-events-auto absolute top-20 left-4 sm:left-12 cursor-grab active:cursor-grabbing float-sticker text-3xl select-none" style="animation-delay: 0s;" title="Drag me!">🎀</div>
+        <div class="pointer-events-auto absolute top-40 right-6 sm:right-16 cursor-grab active:cursor-grabbing float-sticker text-3xl select-none" style="animation-delay: 1s;" title="Drag me!">🍒</div>
+        <div class="pointer-events-auto absolute bottom-24 left-8 cursor-grab active:cursor-grabbing float-sticker text-3xl select-none" style="animation-delay: 2s;" title="Drag me!">🌸</div>
+        <div class="pointer-events-auto absolute bottom-36 right-10 cursor-grab active:cursor-grabbing float-sticker text-3xl select-none" style="animation-delay: 1.5s;" title="Drag me!">💌</div>
+    </div>
+
+    <!-- Top Romantic Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-creamCard/90 backdrop-blur-md border-b border-dustyRose/40 px-6 py-3 transition-all">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-xl">🎀</span>
+                <span class="font-display font-bold text-lg sm:text-xl tracking-wide text-burgundy">Sondos' Birthday World</span>
+            </div>
+
+            <!-- Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 font-serif text-base tracking-widest text-burgundy">
+                <a href="#hero" class="hover:text-roseAccent transition-colors">Home</a>
+                <a href="#gallery" class="hover:text-roseAccent transition-colors">Our Memories</a>
+                <a href="#playlist" class="hover:text-roseAccent transition-colors">Playlist</a>
+                <a href="#letters" class="hover:text-roseAccent transition-colors">Love Letters</a>
+            </nav>
+
+            <!-- Quick Add Action Button -->
+            <div class="flex items-center gap-2">
+                <button onclick="openPhotoModal()" class="coquette-btn text-xs font-semibold px-4 py-2 rounded-full flex items-center gap-1.5">
+                    <i class="fa-solid fa-plus text-[10px]"></i> Add Memory
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative z-10 pt-12 pb-20 px-4 text-center max-w-4xl mx-auto flex flex-col items-center">
+        <!-- Floating Ribbon Sticker -->
+        <div class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-softPink border border-dustyRose text-xs tracking-widest text-burgundy uppercase font-medium mb-6 shadow-sm">
+            <span>✨ Happy Birthday My Angel ✨</span>
+        </div>
+
+        <h1 class="font-display text-5xl sm:text-7xl md:text-8xl font-normal tracking-tight text-burgundy leading-none mb-4">
+            The Waves <br>
+            <span class="font-script text-6xl sm:text-8xl md:text-9xl text-deepRose block mt-2 font-normal">
+                Sondos Queen
+            </span>
+        </h1>
+
+        <!-- Subtitle Quote -->
+        <p class="font-serif italic text-lg sm:text-2xl text-deepRose max-w-2xl font-light mt-2 leading-relaxed">
+            "A delicate little haven, dedicated to celebrating the sweetest soul, greatest best friend, and endless memory maker."
+        </p>
+
+        <!-- Main Oval Frame Header Image -->
+        <div class="my-10 relative group">
+            <div class="w-56 h-72 sm:w-64 sm:h-80 vintage-oval-frame overflow-hidden mx-auto relative bg-softPink">
+                <img id="heroMainImg" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=600" alt="Sondos Birthday" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-burgundy/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            </div>
+            <!-- Ribbons on oval picture -->
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 text-4xl select-none">🎀</span>
+            <span class="absolute -bottom-2 right-1/4 text-2xl select-none">🌹</span>
+        </div>
+
+        <!-- Interactive Birthday Counter & Bestie Timer -->
+        <div class="coquette-card p-6 rounded-3xl max-w-md w-full border border-dustyRose/60 relative">
+            <h3 class="font-serif text-lg tracking-widest uppercase text-burgundy mb-3 flex items-center justify-center gap-2">
+                <span>🎂</span> Best Friends Forever Timer <span>🎂</span>
+            </h3>
+            <div class="grid grid-cols-4 gap-2 text-center">
+                <div class="p-2 bg-creamBg rounded-2xl border border-dustyRose/40">
+                    <span id="timerDays" class="font-display text-2xl font-bold text-deepRose">365</span>
+                    <span class="block text-[10px] uppercase font-sans tracking-wider text-softMuted mt-1">Days</span>
+                </div>
+                <div class="p-2 bg-creamBg rounded-2xl border border-dustyRose/40">
+                    <span id="timerHours" class="font-display text-2xl font-bold text-deepRose">14</span>
+                    <span class="block text-[10px] uppercase font-sans tracking-wider text-softMuted mt-1">Hours</span>
+                </div>
+                <div class="p-2 bg-creamBg rounded-2xl border border-dustyRose/40">
+                    <span id="timerMins" class="font-display text-2xl font-bold text-deepRose">28</span>
+                    <span class="block text-[10px] uppercase font-sans tracking-wider text-softMuted mt-1">Mins</span>
+                </div>
+                <div class="p-2 bg-creamBg rounded-2xl border border-dustyRose/40">
+                    <span id="timerSecs" class="font-display text-2xl font-bold text-deepRose">45</span>
+                    <span class="block text-[10px] uppercase font-sans tracking-wider text-softMuted mt-1">Secs</span>
+                </div>
+            </div>
+            <p class="text-xs font-serif italic text-softMuted mt-3">Counting every single magical second of our friendship...</p>
+        </div>
+    </section>
+
+    <!-- PHOTO GALLERY / SCRAPBOOK ALBUM SECTION -->
+    <section id="gallery" class="relative z-10 py-16 max-w-6xl mx-auto px-4 sm:px-6">
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row items-center justify-between mb-12 border-b border-dustyRose/40 pb-6">
+            <div>
+                <span class="text-xs uppercase tracking-widest text-deepRose font-semibold">Vintage Polaroid Vault</span>
+                <h2 class="font-display text-3xl sm:text-5xl text-burgundy mt-1">Our Angelic Memories 📷</h2>
+            </div>
+            <div class="mt-4 sm:mt-0 flex gap-3">
+                <button onclick="openPhotoModal()" class="coquette-btn text-xs font-semibold px-5 py-2.5 rounded-full flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload New Photo
+                </button>
+            </div>
+        </div>
+
+        <!-- Polaroid Grid -->
+        <div id="polaroidGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Sample Polaroid 1 -->
+            <div class="coquette-card p-3 rounded-2xl group cursor-pointer relative" onclick="openLightbox('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&q=80&w=800', 'Sweetest Coffee & Afternoon Talks', 'October 12')">
+                <span class="absolute -top-3 -right-2 text-2xl z-10 select-none">🎀</span>
+                <div class="aspect-[4/5] rounded-xl overflow-hidden bg-softPink relative">
+                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&q=80&w=800" alt="Memory" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="pt-3 text-center">
+                    <p class="font-serif text-lg font-bold text-burgundy truncate">Sweetest Coffee Dates</p>
+                    <span class="text-[11px] font-sans text-softMuted block mt-0.5">October 12 • Sondos & Me</span>
+                </div>
+            </div>
+
+            <!-- Sample Polaroid 2 -->
+            <div class="coquette-card p-3 rounded-2xl group cursor-pointer relative" onclick="openLightbox('https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&q=80&w=800', 'Sunset Picnics & Endless Laughs', 'Summer Memories')">
+                <span class="absolute -top-3 -left-2 text-2xl z-10 select-none">🍒</span>
+                <div class="aspect-[4/5] rounded-xl overflow-hidden bg-softPink relative">
+                    <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&q=80&w=800" alt="Memory" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="pt-3 text-center">
+                    <p class="font-serif text-lg font-bold text-burgundy truncate">Sunset Picnics</p>
+                    <span class="text-[11px] font-sans text-softMuted block mt-0.5">Summer • Golden Hour</span>
+                </div>
+            </div>
+
+            <!-- Sample Polaroid 3 -->
+            <div class="coquette-card p-3 rounded-2xl group cursor-pointer relative" onclick="openLightbox('https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&q=80&w=800', 'Birthday Celebration Day!', 'Best Memories')">
+                <span class="absolute -top-3 -right-2 text-2xl z-10 select-none">🌸</span>
+                <div class="aspect-[4/5] rounded-xl overflow-hidden bg-softPink relative">
+                    <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&q=80&w=800" alt="Memory" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="pt-3 text-center">
+                    <p class="font-serif text-lg font-bold text-burgundy truncate">Celebrating You!</p>
+                    <span class="text-[11px] font-sans text-softMuted block mt-0.5">Birthday Girl Sondos</span>
+                </div>
+            </div>
+
+            <!-- Sample Polaroid 4 -->
+            <div class="coquette-card p-3 rounded-2xl group cursor-pointer relative" onclick="openLightbox('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800', 'Angelic Portrait of Sondos', 'Forever Loved')">
+                <span class="absolute -top-3 -left-2 text-2xl z-10 select-none">✨</span>
+                <div class="aspect-[4/5] rounded-xl overflow-hidden bg-softPink relative">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800" alt="Memory" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="pt-3 text-center">
+                    <p class="font-serif text-lg font-bold text-burgundy truncate">Angelic Sondos</p>
+                    <span class="text-[11px] font-sans text-softMuted block mt-0.5">My Favorite Person</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MUSIC & SOUNDTRACK SECTION -->
+    <section id="playlist" class="relative z-10 py-16 bg-creamCard/70 border-y border-dustyRose/40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10">
+                <span class="text-xs uppercase tracking-widest text-deepRose font-semibold">Soft Melodies</span>
+                <h2 class="font-display text-4xl font-bold text-burgundy mt-1">Sondos' Custom Playlist 🎵</h2>
+                <p class="font-serif italic text-softMuted text-base mt-1">Play our songs or paste YouTube links to add new tracks instantly!</p>
+            </div>
+
+            <div class="coquette-card p-6 sm:p-8 rounded-3xl border border-dustyRose/60 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Record Artwork -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center text-center">
+                    <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-full border-4 border-dustyRose p-2 relative bg-softPink shadow-lg">
+                        <img id="musicCover" src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&q=80&w=500" alt="Music Cover" class="w-full h-full object-cover rounded-full">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-10 h-10 bg-creamCard rounded-full border-2 border-dustyRose shadow-inner"></div>
+                        </div>
+                    </div>
+                    <h4 id="musicTitle" class="font-serif text-xl font-bold text-burgundy mt-4">Oh Rosy! - Special Song</h4>
+                    <span id="musicArtist" class="text-xs font-sans text-softMuted">Dedicated to Sondos</span>
+                </div>
+
+                <!-- Playlist & Player Frame -->
+                <div class="lg:col-span-7 space-y-5">
+                    <!-- Embedded YouTube Player Frame (Hidden when using native audio) -->
+                    <div id="ytPlayerContainer" class="hidden aspect-video rounded-2xl overflow-hidden border border-dustyRose bg-black">
+                        <iframe id="ytIframe" class="w-full h-full" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                    </div>
+
+                    <!-- Native Player Controls -->
+                    <div id="nativeControls" class="space-y-3 bg-creamBg p-4 rounded-2xl border border-dustyRose/40">
+                        <div class="flex items-center justify-between text-xs text-softMuted font-sans">
+                            <span id="currTime">0:00</span>
+                            <span id="durTime">3:30</span>
+                        </div>
+                        <div id="progressTrack" class="w-full bg-softPink h-2 rounded-full cursor-pointer overflow-hidden">
+                            <div id="progressBar" class="bg-roseAccent h-full w-0 transition-all"></div>
+                        </div>
+                        <div class="flex items-center justify-center gap-6 pt-2">
+                            <button onclick="playPrevSong()" class="text-burgundy hover:text-roseAccent text-lg transition-colors"><i class="fa-solid fa-backward-step"></i></button>
+                            <button id="playPauseBtn" onclick="togglePlayMusic()" class="w-12 h-12 rounded-full coquette-btn flex items-center justify-center text-burgundy text-lg"><i class="fa-solid fa-play ml-0.5"></i></button>
+                            <button onclick="playNextSong()" class="text-burgundy hover:text-roseAccent text-lg transition-colors"><i class="fa-solid fa-forward-step"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Add YouTube Track Form -->
+                    <div class="flex gap-2">
+                        <input type="text" id="ytUrlInput" placeholder="Paste YouTube video link or ID..." class="flex-grow bg-creamBg border border-dustyRose text-xs text-burgundy px-4 py-2.5 rounded-full focus:outline-none focus:border-burgundy placeholder:text-softMuted">
+                        <button onclick="addYouTubeSong()" class="coquette-btn text-xs font-semibold px-5 py-2.5 rounded-full whitespace-nowrap">
+                            <i class="fa-brands fa-youtube text-red-600 mr-1"></i> Add Song
+                        </button>
+                    </div>
+
+                    <!-- Song List -->
+                    <div id="playlistItems" class="space-y-2 max-h-40 overflow-y-auto pr-1">
+                        <!-- Dynamic Songs Added via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOVE LETTERS & SECRET NOTES SECTION -->
+    <section id="letters" class="relative z-10 py-20 max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row items-center justify-between mb-12 border-b border-dustyRose/40 pb-6">
+            <div>
+                <span class="text-xs uppercase tracking-widest text-deepRose font-semibold">Love Letters</span>
+                <h2 class="font-display text-3xl sm:text-5xl text-burgundy mt-1">Messages for Sondos 💌</h2>
+            </div>
+            <button onclick="openNoteModal()" class="mt-4 sm:mt-0 coquette-btn text-xs font-semibold px-5 py-2.5 rounded-full flex items-center gap-2">
+                <i class="fa-solid fa-pen-nib"></i> Write A New Note
+            </button>
+        </div>
+
+        <div id="notesContainer" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Default Letter 1 -->
+            <div class="coquette-card p-6 rounded-3xl relative cursor-pointer group" onclick="readLetter('To The Sweetest Sondos ✨', 'Happy Birthday my favorite human! May your year ahead be as soft, beautiful, and bright as your heart. I am so lucky to have you in my life!')">
+                <span class="absolute top-4 right-4 text-2xl select-none">💌</span>
+                <span class="text-[11px] font-sans tracking-widest uppercase text-deepRose font-semibold">Letter #1</span>
+                <h3 class="font-display text-2xl text-burgundy mt-2">To The Sweetest Sondos</h3>
+                <p class="font-serif italic text-softMuted text-sm mt-2 line-clamp-3">Happy Birthday my favorite human! May your year ahead be as soft, beautiful, and bright as your heart...</p>
+                <span class="text-xs font-semibold text-deepRose mt-4 inline-block font-sans">Open Envelope →</span>
+            </div>
+
+            <!-- Default Letter 2 -->
+            <div class="coquette-card p-6 rounded-3xl relative cursor-pointer group" onclick="readLetter('Forever Besties 🎀', 'Thank you for every late night call, every shared laugh, and for always being someone I can trust completely. Happy Birthday Sondos!')">
+                <span class="absolute top-4 right-4 text-2xl select-none">🎀</span>
+                <span class="text-[11px] font-sans tracking-widest uppercase text-deepRose font-semibold">Letter #2</span>
+                <h3 class="font-display text-2xl text-burgundy mt-2">Forever Besties</h3>
+                <p class="font-serif italic text-softMuted text-sm mt-2 line-clamp-3">Thank you for every late night call, every shared laugh, and for always being someone I can trust completely...</p>
+                <span class="text-xs font-semibold text-deepRose mt-4 inline-block font-sans">Open Envelope →</span>
+            </div>
+
+            <!-- Default Letter 3 -->
+            <div class="coquette-card p-6 rounded-3xl relative cursor-pointer group" onclick="readLetter('Inside Jokes Vault 🍒', 'Never forget our ridiculous inside jokes that make zero sense to anyone else! Wishing you the happiest birthday ever!')">
+                <span class="absolute top-4 right-4 text-2xl select-none">🍒</span>
+                <span class="text-[11px] font-sans tracking-widest uppercase text-deepRose font-semibold">Letter #3</span>
+                <h3 class="font-display text-2xl text-burgundy mt-2">Inside Jokes Vault</h3>
+                <p class="font-serif italic text-softMuted text-sm mt-2 line-clamp-3">Never forget our ridiculous inside jokes that make zero sense to anyone else! Wishing you the happiest birthday...</p>
+                <span class="text-xs font-semibold text-deepRose mt-4 inline-block font-sans">Open Envelope →</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 border-t border-dustyRose/40 py-10 text-center bg-creamCard/40">
+        <div class="max-w-4xl mx-auto px-4 space-y-2">
+            <p class="font-script text-3xl text-deepRose">Made with endless love for Sondos 🎀</p>
+            <p class="text-xs font-sans text-softMuted uppercase tracking-widest">Happy Birthday • Celestial & Coquette Edition</p>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: LIGHTBOX FOR PHOTOS -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 bg-burgundy/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="relative max-w-3xl w-full coquette-card p-6 rounded-3xl text-center">
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-softPink text-burgundy hover:bg-dustyRose flex items-center justify-center text-base">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="max-h-[70vh] overflow-hidden rounded-2xl bg-softPink mb-4 flex items-center justify-center">
+                <img id="lightboxImg" src="" alt="View" class="w-full h-full object-contain max-h-[65vh]">
+            </div>
+            <h3 id="lightboxTitle" class="font-display text-2xl text-burgundy"></h3>
+            <p id="lightboxSub" class="text-xs font-sans text-softMuted mt-1"></p>
+        </div>
+    </div>
+
+    <!-- MODAL 2: UPLOAD PHOTO FORM -->
+    <div id="photoModal" class="fixed inset-0 z-50 bg-burgundy/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="relative max-w-md w-full coquette-card p-6 rounded-3xl">
+            <button onclick="closePhotoModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-softPink text-burgundy flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="font-display text-2xl text-burgundy text-center mb-4">Add Photo for Sondos 📷</h3>
+            <form onsubmit="handlePhotoUpload(event)" class="space-y-4 text-xs font-sans">
+                <div>
+                    <label class="block text-burgundy font-semibold mb-1">Choose Image File:</label>
+                    <input type="file" id="photoFileInput" accept="image/*" class="w-full bg-creamBg p-2 rounded-xl border border-dustyRose text-burgundy file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:bg-dustyRose file:text-burgundy cursor-pointer" required>
+                </div>
+                <div>
+                    <label class="block text-burgundy font-semibold mb-1">Memory Title / Caption:</label>
+                    <input type="text" id="photoTitleInput" placeholder="e.g. Shopping day with Sondos" class="w-full bg-creamBg p-2.5 rounded-xl border border-dustyRose text-burgundy focus:outline-none focus:border-burgundy" required>
+                </div>
+                <div>
+                    <label class="block text-burgundy font-semibold mb-1">Date / Subtitle:</label>
+                    <input type="text" id="photoDateInput" placeholder="e.g. November 2026" class="w-full bg-creamBg p-2.5 rounded-xl border border-dustyRose text-burgundy focus:outline-none focus:border-burgundy">
+                </div>
+                <button type="submit" class="w-full py-3 coquette-btn font-bold text-xs rounded-full uppercase tracking-wider">
+                    Add To Gallery 🎀
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: WRITE NOTE FORM -->
+    <div id="noteModal" class="fixed inset-0 z-50 bg-burgundy/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="relative max-w-md w-full coquette-card p-6 rounded-3xl">
+            <button onclick="closeNoteModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-softPink text-burgundy flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="font-display text-2xl text-burgundy text-center mb-4">Write a Letter for Sondos 💌</h3>
+            <form onsubmit="handleNoteSubmit(event)" class="space-y-4 text-xs font-sans">
+                <div>
+                    <label class="block text-burgundy font-semibold mb-1">Letter Title:</label>
+                    <input type="text" id="noteTitleInput" placeholder="e.g. To My Favorite Soul" class="w-full bg-creamBg p-2.5 rounded-xl border border-dustyRose text-burgundy focus:outline-none focus:border-burgundy" required>
+                </div>
+                <div>
+                    <label class="block text-burgundy font-semibold mb-1">Message Body:</label>
+                    <textarea id="noteBodyInput" rows="4" placeholder="Write your heartfelt message here..." class="w-full bg-creamBg p-2.5 rounded-xl border border-dustyRose text-burgundy focus:outline-none focus:border-burgundy" required></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 coquette-btn font-bold text-xs rounded-full uppercase tracking-wider">
+                    Save Letter 💌
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 4: READ LETTER MODAL -->
+    <div id="readLetterModal" class="fixed inset-0 z-50 bg-burgundy/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="relative max-w-lg w-full coquette-card p-8 rounded-3xl text-center space-y-4 border-2 border-dustyRose">
+            <button onclick="closeReadLetter()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-softPink text-burgundy flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="text-4xl select-none">🎀</span>
+            <h3 id="readLetterTitle" class="font-display text-3xl text-burgundy"></h3>
+            <div class="w-16 h-0.5 bg-dustyRose mx-auto"></div>
+            <p id="readLetterBody" class="font-serif italic text-base sm:text-lg text-burgundy leading-relaxed text-left px-4"></p>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT CORE -->
+    <script>
+        // 1. Friendship Counter Engine
+        const friendshipStartDate = new Date('2023-01-01T00:00:00');
+        function updateFriendTimer() {
+            const now = new Date();
+            const diff = now - friendshipStartDate;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / 1000 / 60) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('timerDays').innerText = days;
+            document.getElementById('timerHours').innerText = hours < 10 ? '0' + hours : hours;
+            document.getElementById('timerMins').innerText = mins < 10 ? '0' + mins : mins;
+            document.getElementById('timerSecs').innerText = secs < 10 ? '0' + secs : secs;
+        }
+        setInterval(updateFriendTimer, 1000);
+        updateFriendTimer();
+
+        // 2. Playlist Engine
+        let playlist = [
+            {
+                title: "Oh Rosy! - Soft Melodies",
+                artist: "Coquette Vintage Selection",
+                cover: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&q=80&w=500",
+                type: "audio",
+                src: "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3"
+            },
+            {
+                title: "Angelic Lofi Piano",
+                artist: "Sondos Soundtracks",
+                cover: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&q=80&w=500",
+                type: "audio",
+                src: "https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3?filename=soft-piano-10781.mp3"
+            }
+        ];
+
+        let currentTrack = 0;
+        let isMusicPlaying = false;
+        const nativeAudio = new Audio(playlist[0].src);
+
+        function renderPlaylist() {
+            const container = document.getElementById('playlistItems');
+            container.innerHTML = '';
+            playlist.forEach((song, idx) => {
+                const div = document.createElement('div');
+                div.className = `p-2.5 rounded-xl flex items-center justify-between cursor-pointer border text-xs font-sans transition-colors ${idx === currentTrack ? 'bg-softPink border-dustyRose text-burgundy font-bold' : 'bg-creamBg border-transparent text-softMuted hover:bg-softPink/50'}`;
+                div.onclick = () => loadTrack(idx);
+                div.innerHTML = `
+                    <div class="flex items-center gap-2 truncate">
+                        <i class="${song.type === 'youtube' ? 'fa-brands fa-youtube text-red-600' : 'fa-solid fa-music text-roseAccent'}"></i>
+                        <span class="truncate">${song.title}</span>
+                    </div>
+                    <span class="text-[10px] text-softMuted ml-2">${song.artist}</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function loadTrack(idx) {
+            currentTrack = idx;
+            const song = playlist[idx];
+            document.getElementById('musicTitle').innerText = song.title;
+            document.getElementById('musicArtist').innerText = song.artist;
+            document.getElementById('musicCover').src = song.cover;
+
+            const ytContainer = document.getElementById('ytPlayerContainer');
+            const nativeControls = document.getElementById('nativeControls');
+
+            if (song.type === 'youtube') {
+                nativeAudio.pause();
+                isMusicPlaying = false;
+                document.getElementById('playPauseBtn').innerHTML = '<i class="fa-solid fa-play ml-0.5"></i>';
+                ytContainer.classList.remove('hidden');
+                nativeControls.classList.add('hidden');
+                document.getElementById('ytIframe').src = `https://www.youtube.com/embed/${song.ytId}?autoplay=1`;
+            } else {
+                document.getElementById('ytIframe').src = '';
+                ytContainer.classList.add('hidden');
+                nativeControls.classList.remove('hidden');
+                nativeAudio.src = song.src;
+                if (isMusicPlaying) nativeAudio.play();
+            }
+            renderPlaylist();
+        }
+
+        function togglePlayMusic() {
+            if (playlist[currentTrack].type === 'youtube') return;
+            const btn = document.getElementById('playPauseBtn');
+            if (isMusicPlaying) {
+                nativeAudio.pause();
+                btn.innerHTML = '<i class="fa-solid fa-play ml-0.5"></i>';
+            } else {
+                nativeAudio.play();
+                btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+
+        function playNextSong() {
+            currentTrack = (currentTrack + 1) % playlist.length;
+            loadTrack(currentTrack);
+        }
+
+        function playPrevSong() {
+            currentTrack = (currentTrack - 1 + playlist.length) % playlist.length;
+            loadTrack(currentTrack);
+        }
+
+        nativeAudio.addEventListener('timeupdate', () => {
+            if (nativeAudio.duration) {
+                const percent = (nativeAudio.currentTime / nativeAudio.duration) * 100;
+                document.getElementById('progressBar').style.width = `${percent}%`;
+
+                const cMins = Math.floor(nativeAudio.currentTime / 60);
+                const cSecs = Math.floor(nativeAudio.currentTime % 60);
+                const dMins = Math.floor(nativeAudio.duration / 60);
+                const dSecs = Math.floor(nativeAudio.duration % 60);
+
+                document.getElementById('currTime').innerText = `${cMins}:${cSecs < 10 ? '0' : ''}${cSecs}`;
+                document.getElementById('durTime').innerText = `${dMins}:${dSecs < 10 ? '0' : ''}${dSecs}`;
+            }
+        });
+
+        function addYouTubeSong() {
+            const val = document.getElementById('ytUrlInput').value.trim();
+            if (!val) return;
+            let ytId = '';
+            if (val.includes('v=')) {
+                ytId = val.split('v=')[1].split('&')[0];
+            } else if (val.includes('youtu.be/')) {
+                ytId = val.split('youtu.be/')[1].split('?')[0];
+            } else {
+                ytId = val;
+            }
+
+            if (ytId) {
+                playlist.unshift({
+                    title: "Custom YouTube Song",
+                    artist: "Sondos Playlist",
+                    cover: `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`,
+                    type: "youtube",
+                    ytId: ytId
+                });
+                document.getElementById('ytUrlInput').value = '';
+                loadTrack(0);
+            }
+        }
+
+        // 3. Lightbox Engine
+        function openLightbox(src, title, sub) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxTitle').innerText = title;
+            document.getElementById('lightboxSub').innerText = sub;
+            document.getElementById('lightboxModal').classList.remove('hidden');
+            document.getElementById('lightboxModal').classList.add('flex');
+        }
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.add('hidden');
+            document.getElementById('lightboxModal').classList.remove('flex');
+        }
+
+        // 4. Modals (Photo Upload & Note Writing)
+        function openPhotoModal() {
+            document.getElementById('photoModal').classList.remove('hidden');
+            document.getElementById('photoModal').classList.add('flex');
+        }
+        function closePhotoModal() {
+            document.getElementById('photoModal').classList.add('hidden');
+            document.getElementById('photoModal').classList.remove('flex');
+        }
+
+        function handlePhotoUpload(e) {
+            e.preventDefault();
+            const fileInput = document.getElementById('photoFileInput');
+            const title = document.getElementById('photoTitleInput').value;
+            const sub = document.getElementById('photoDateInput').value || 'Sondos Memory';
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    const src = evt.target.result;
+                    const grid = document.getElementById('polaroidGrid');
+
+                    const card = document.createElement('div');
+                    card.className = 'coquette-card p-3 rounded-2xl group cursor-pointer relative';
+                    card.onclick = () => openLightbox(src, title, sub);
+                    card.innerHTML = `
+                        <span class="absolute -top-3 -right-2 text-2xl z-10 select-none">🎀</span>
+                        <div class="aspect-[4/5] rounded-xl overflow-hidden bg-softPink relative">
+                            <img src="${src}" alt="${title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="pt-3 text-center">
+                            <p class="font-serif text-lg font-bold text-burgundy truncate">${title}</p>
+                            <span class="text-[11px] font-sans text-softMuted block mt-0.5">${sub}</span>
+                        </div>
+                    `;
+                    grid.prepend(card);
+                    closePhotoModal();
+                    e.target.reset();
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            }
+        }
+
+        function openNoteModal() {
+            document.getElementById('noteModal').classList.remove('hidden');
+            document.getElementById('noteModal').classList.add('flex');
+        }
+        function closeNoteModal() {
+            document.getElementById('noteModal').classList.add('hidden');
+            document.getElementById('noteModal').classList.remove('flex');
+        }
+
+        function handleNoteSubmit(e) {
+            e.preventDefault();
+            const title = document.getElementById('noteTitleInput').value;
+            const body = document.getElementById('noteBodyInput').value;
+            const container = document.getElementById('notesContainer');
+
+            const card = document.createElement('div');
+            card.className = 'coquette-card p-6 rounded-3xl relative cursor-pointer group';
+            card.onclick = () => readLetter(title, body);
+            card.innerHTML = `
+                <span class="absolute top-4 right-4 text-2xl select-none">🎀</span>
+                <span class="text-[11px] font-sans tracking-widest uppercase text-deepRose font-semibold">New Note</span>
+                <h3 class="font-display text-2xl text-burgundy mt-2">${title}</h3>
+                <p class="font-serif italic text-softMuted text-sm mt-2 line-clamp-3">${body}</p>
+                <span class="text-xs font-semibold text-deepRose mt-4 inline-block font-sans">Open Envelope →</span>
+            `;
+            container.prepend(card);
+            closeNoteModal();
+            e.target.reset();
+        }
+
+        function readLetter(title, body) {
+            document.getElementById('readLetterTitle').innerText = title;
+            document.getElementById('readLetterBody').innerText = body;
+            document.getElementById('readLetterModal').classList.remove('hidden');
+            document.getElementById('readLetterModal').classList.add('flex');
+        }
+        function closeReadLetter() {
+            document.getElementById('readLetterModal').classList.add('hidden');
+            document.getElementById('readLetterModal').classList.remove('flex');
+        }
+
+        // 5. Draggable Stickers Logic
+        document.querySelectorAll('#stickersContainer > div').forEach(sticker => {
+            let isDragging = false;
+            let offsetX, offsetY;
+
+            sticker.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                offsetX = e.clientX - sticker.getBoundingClientRect().left;
+                offsetY = e.clientY - sticker.getBoundingClientRect().top;
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging) {
+                    sticker.style.left = `${e.clientX - offsetX}px`;
+                    sticker.style.top = `${e.clientY - offsetY}px`;
+                }
+            });
+
+            document.addEventListener('mouseup', () => { isDragging = false; });
+        });
+
+        // Initialize playlist UI
+        window.onload = function() {
+            renderPlaylist();
+        };
+    </script>
+</body>
+</html>
+```
